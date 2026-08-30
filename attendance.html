@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - Smart SSMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        h2 {
+            margin: 5px 0 15px 0;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #dcdfe3;
+            border-radius: 6px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            font-size: 15px;
+            font-weight: bold;
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        select,
+        input[type="date"] {
+            padding: 8px;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #007bff;
+        }
+
+        .btn-load {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            height: 35px;
+        }
+
+        .btn-load:hover {
+            background-color: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .status-options {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .status-options label {
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-transform: none;
+        }
+
+        .btn-save-attendance {
+            background-color: #28a745;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-save-attendance:hover {
+            background-color: #218838;
+        }
+
+        .alert-box {
+            display: none;
+            padding: 12px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart School Management System</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="register.html">Register Student</a>
+            <a href="students.html">Students</a>
+            <a href="academics.html">Academics</a>
+            <a href="fees.html">Fees</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>📋 Mark Class Attendance Register</h2>
+
+        <div id="alertBox" class="alert-box"></div>
+
+        <!-- SELECTION CARD -->
+        <div class="card">
+            <div class="card-header">1. Select Class, Stream & Date</div>
+
+            <div class="filter-grid">
+                <div class="form-group">
+                    <label>Select Class *</label>
+                    <select id="classSelect">
+                        <option value="">-- Select Class --</option>
+                        <option value="FORM 1">FORM 1</option>
+                        <option value="FORM 2">FORM 2</option>
+                        <option value="FORM 3">FORM 3</option>
+                        <option value="FORM 4">FORM 4</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Stream *</label>
+                    <select id="streamSelect">
+                        <option value="">-- Select Stream --</option>
+                        <option value="RED">RED</option>
+                        <option value="BLUE">BLUE</option>
+                        <option value="GREEN">GREEN</option>
+                        <option value="YELLOW">YELLOW</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Attendance Date *</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+
+                <button type="button" class="btn-load" onclick="loadStudentsCategory()">🔍 Load Students</button>
+            </div>
+        </div>
+
+        <!-- ATTENDANCE REGISTER TABLE CARD -->
+        <div class="card" id="registerCard" style="display: none;">
+            <div class="card-header" id="registerTitle">2. Student Register</div>
+
+            <form id="attendanceForm">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Adm No</th>
+                            <th>Student Name</th>
+                            <th>Parent Phone</th>
+                            <th style="width: 260px;">Mark Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Dynamic Student Rows -->
+                    </tbody>
+                </table>
+
+                <button type="submit" class="btn-save-attendance">💾 Save Attendance Register & Send SMS</button>
+            </form>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("attendanceDate").value = new Date().toISOString().split('T')[0];
+
+            document.getElementById("attendanceForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                saveAttendanceRecord();
+            });
+        });
+
+        // Load students matching the selected class and stream
+        function loadStudentsCategory() {
+            const selectedClass = document.getElementById("classSelect").value.trim().toUpperCase();   // e.g. "FORM 3"
+            const selectedStream = document.getElementById("streamSelect").value.trim().toUpperCase(); // e.g. "RED"
+
+            if (!selectedClass || !selectedStream) {
+                showAlert("Please select both a Class and a Stream.", true);
+                return;
+            }
+
+            // Target Format: "FORM 3 RED"
+            const targetCategory = `${selectedClass} ${selectedStream}`;
+            const selectedDate = document.getElementById("attendanceDate").value;
+
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+
+            // Direct match against clean "FORM X COLOR" string
+            const filteredStudents = students.filter(st => {
+                const studentClass = (st.className || st.classStream || "").replace(/\xa0/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
+                return studentClass === targetCategory;
+            });
+
+            const tableBody = document.getElementById("studentTableBody");
+            tableBody.innerHTML = "";
+
+            if (filteredStudents.length === 0) {
+                showAlert(`No registered students found under '${targetCategory}'.`, true);
+                document.getElementById("registerCard").style.display = "none";
+                return;
+            }
+
+            const existingRecords = JSON.parse(localStorage.getItem("attendance_records")) || [];
+            const previousEntry = existingRecords.find(r => r.classStream === targetCategory && r.date === selectedDate);
+
+            filteredStudents.forEach(st => {
+                let status = "Present";
+                if (previousEntry && previousEntry.records) {
+                    const prevSt = previousEntry.records.find(r => r.admissionNo === st.admissionNo);
+                    if (prevSt) status = prevSt.status;
+                }
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${st.admissionNo || "N/A"}</strong></td>
+                    <td>${st.fullName || st.name || "N/A"}</td>
+                    <td>${st.parentPhone || st.phone || "N/A"}</td>
+                    <td>
+                        <div class="status-options">
+                            <label><input type="radio" name="status_${st.admissionNo}" value="Present" ${status === "Present" ? "checked" : ""}> <span style="color:green; font-weight:bold;">Present</span></label>
+                            <label><input type="radio" name="status_${st.admissionNo}" value="Late" ${status === "Late" ? "checked" : ""}> <span style="color:orange; font-weight:bold;">Late</span></label>
+                            <label><input type="radio" name="status_${st.admissionNo}" value="Absent" ${status === "Absent" ? "checked" : ""}> <span style="color:red; font-weight:bold;">Absent</span></label>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            document.getElementById("registerTitle").textContent = `2. Student Register for ${targetCategory} (${selectedDate}) — [${filteredStudents.length} Students Found]`;
+            document.getElementById("registerCard").style.display = "block";
+            hideAlert();
+        }
+
+        async function saveAttendanceRecord() {
+            const selectedClass = document.getElementById("classSelect").value.trim().toUpperCase();
+            const selectedStream = document.getElementById("streamSelect").value.trim().toUpperCase();
+            const selectedDate = document.getElementById("attendanceDate").value;
+
+            if (!selectedClass || !selectedStream || !selectedDate) {
+                showAlert("Please select Class, Stream, and Date.", true);
+                return;
+            }
+
+            const targetCategory = `${selectedClass} ${selectedStream}`;
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+
+            const filteredStudents = students.filter(st => {
+                const studentClass = (st.className || st.classStream || "").replace(/\xa0/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
+                return studentClass === targetCategory;
+            });
+
+            if (filteredStudents.length === 0) {
+                showAlert("Cannot save: No students found in this class category.", true);
+                return;
+            }
+
+            let attendanceList = [];
+            let notifyStudents = [];
+
+            filteredStudents.forEach(st => {
+                const selectedRadio = document.querySelector(`input[name="status_${st.admissionNo}"]:checked`);
+                const status = selectedRadio ? selectedRadio.value : "Present";
+                const parentPhone = st.parentPhone || st.phone || "";
+                const studentName = st.fullName || st.name || "Student";
+
+                attendanceList.push({
+                    admissionNo: st.admissionNo,
+                    fullName: studentName,
+                    parentPhone: parentPhone,
+                    status: status
+                });
+
+                if ((status === "Absent" || status === "Late") && parentPhone) {
+                    notifyStudents.push({
+                        fullName: `${studentName} (${status.toUpperCase()})`,
+                        parentPhone: parentPhone
+                    });
+                }
+            });
+
+            const attendancePayload = {
+                classStream: targetCategory,
+                date: selectedDate,
+                records: attendanceList,
+                timestamp: new Date().toISOString()
+            };
+
+            let attendanceRecords = JSON.parse(localStorage.getItem("attendance_records")) || [];
+            const existingIndex = attendanceRecords.findIndex(r => r.classStream === targetCategory && r.date === selectedDate);
+
+            if (existingIndex !== -1) {
+                attendanceRecords[existingIndex] = attendancePayload;
+            } else {
+                attendanceRecords.push(attendancePayload);
+            }
+
+            localStorage.setItem("attendance_records", JSON.stringify(attendanceRecords));
+
+            let smsNoticeText = "";
+            if (notifyStudents.length > 0) {
+                try {
+                    const response = await fetch("send_sms.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            type: "absent_notification",
+                            date: selectedDate,
+                            students: notifyStudents
+                        })
+                    });
+
+                    const result = await response.json();
+                    console.log("SMS Response:", result);
+
+                    if (result.status === "success") {
+                        smsNoticeText = `Sent ${notifyStudents.length} SMS notification(s) via Africa's Talking.`;
+                    } else {
+                        smsNoticeText = `SMS Warning: ${result.message || "Failed to send SMS."}`;
+                    }
+                } catch (err) {
+                    console.error("Fetch error:", err);
+                    smsNoticeText = "Could not connect to send_sms.php.";
+                }
+            } else {
+                smsNoticeText = "No Absent/Late students to notify.";
+            }
+
+            showAlert(`✅ Success: Attendance saved for ${targetCategory}.<br>📱 ${smsNoticeText}`);
+        }
+
+
+        function showAlert(msg, isError = false) {
+            const alertBox = document.getElementById("alertBox");
+            alertBox.style.display = "block";
+            alertBox.className = isError ? "alert-box alert-error" : "alert-box";
+            alertBox.innerHTML = msg;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideAlert() {
+            document.getElementById("alertBox").style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

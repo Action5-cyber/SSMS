@@ -1,0 +1,16 @@
+[
+    {
+        "request_id": "REQ_1787765621",
+        "student_id": "STU-2026-004",
+        "exam_id": "EXAM-1787742062",
+        "status": "approved",
+        "timestamp": "2026-08-26 19:33:41"
+    },
+    {
+        "request_id": "REQ_1787765630",
+        "student_id": "STU-2026-004",
+        "exam_id": "EXAM-1787740670",
+        "status": "approved",
+        "timestamp": "2026-08-26 19:33:50"
+    }
+]

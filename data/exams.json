@@ -1,0 +1,60 @@
+[
+    {
+        "exam_id": "EXAM-669",
+        "title": "English",
+        "duration": "90",
+        "created_at": "2026-08-25 20:23:13",
+        "questions": [
+            {
+                "id": 1,
+                "text": "what arE vErbs",
+                "options": {
+                    "A": "vErbs",
+                    "B": "nouns",
+                    "C": "adjEctivEs"
+                },
+                "correct": "A"
+            },
+            {
+                "id": 2,
+                "text": "what arE nouns",
+                "options": {
+                    "A": "objEcts",
+                    "B": "phracEs",
+                    "C": "placEs"
+                },
+                "correct": "A"
+            }
+        ]
+    },
+    {
+        "exam_id": "EXAM-1787740670",
+        "title": "hollyday",
+        "subject": "computEr",
+        "target_type": "level",
+        "target_class": "form 2",
+        "instructions": "Read questions carefully. Ensure your webcam remains on throughout the session.",
+        "start_time": "2026-11-14T11:00",
+        "end_time": "2026-11-14T12:00",
+        "duration": 60,
+        "total_marks": 100,
+        "max_attempts": 1,
+        "file_url": "uploads\/1787740670_Form 2 Computer Studies Exam Paper.docx",
+        "created_at": "2026-08-26 12:37:50"
+    },
+    {
+        "exam_id": "EXAM-1787742062",
+        "title": "HOLLYDAY TEST",
+        "subject": "computEr",
+        "target_type": "level",
+        "target_class": "form 2 RED",
+        "instructions": "Read questions carefully. Ensure your webcam remains on throughout the session.",
+        "start_time": "2026-11-11T09:00",
+        "end_time": "2026-11-11T10:00",
+        "duration": 60,
+        "total_marks": 100,
+        "max_attempts": 1,
+        "file_url": "uploads\/1787742062_Form 2 Computer Studies Exam Paper.docx",
+        "created_at": "2026-08-26 13:01:02"
+    }
+]

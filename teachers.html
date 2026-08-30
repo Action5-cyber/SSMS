@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers - Smart School Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Smart School Management System</h1>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="students.html">Students</a>
+        <a href="teachers.html">Teachers</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main>
+    <h2>Teachers</h2>
+
+    <form id="teacherForm">
+        <input type="text" id="teacherPhone" placeholder="Phone Number" required><br><br>
+
+<select id="teacherPosition" required>
+    <option value="">Select Position</option>
+    <option>Principal</option>
+    <option>Deputy Principal</option>
+    <option>Head of Department (HOD)</option>
+    <option>Class Teacher</option>
+    <option>Subject Teacher</option>
+    <option>School Bursar</option>
+    <option>School Secretary</option>
+    <option>Librarian</option>
+    <option>Laboratory Technician</option>
+    <option>Games Teacher</option>
+    <option>Guidance & Counselling Teacher</option>
+</select>
+<br><br>
+
+<select id="teacherClass">
+    <option value="">Select Class (Optional)</option>
+</select>
+<br><br>
+    <input type="text" id="teacherId" placeholder="Teacher ID" required><br><br>
+
+    <input type="text" id="teacherName" placeholder="Full Name" required><br><br>
+
+<label><b>Select up to 3 Subjects</b></label><br><br>
+
+<select id="teacherSubject1" required>
+    <option value="">Subject 1</option>
+</select>
+
+<br><br>
+
+<select id="teacherSubject2">
+    <option value="">Subject 2 (Optional)</option>
+</select>
+
+<br><br>
+
+<select id="teacherSubject3">
+    <option value="">Subject 3 (Optional)</option>
+</select>
+
+<br><br>
+
+    <input type="email" id="teacherEmail" placeholder="Email" required><br><br>
+
+    <button type="submit">Add Teacher</button>
+</form>
+
+<br>
+<input type="text" id="teacherSearch" placeholder="Search by ID, name, phone, subject or class..." onkeyup="searchTeachers()">
+<br><br>
+
+<table border="1" width="100%" id="teachersTable">
+    <thead>
+        <tr>
+    <th>Teacher ID</th>
+    <th>Full Name</th>
+    <th>Phone</th>
+    <th>Position</th>
+    <th>Class</th>
+    <th>Subject</th>
+    <th>Email</th>
+    <th>Actions</th>
+</tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

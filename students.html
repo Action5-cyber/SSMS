@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .search-box {
+            padding: 8px 12px;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 260px;
+        }
+
+        .table-card {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* TABLE GRIDLINES FIX */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            border: 1px solid #dcdfe3;
+            /* Clear lines separating all cells */
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #eef6ff;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 4px;
+            object-fit: cover;
+            border: 1px solid #007bff;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #666;
+            margin: 0 auto;
+        }
+
+        .badge-class {
+            background-color: #e7f1ff;
+            color: #004085;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 11px;
+            border: 1px solid #b8daff;
+            display: inline-block;
+        }
+
+        /* ACTION BUTTONS */
+        .action-btns {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .btn-action {
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .btn-edit:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+        }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* EDIT MODAL STYLES */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 90%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 6px 8px;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .edit-passport-preview {
+            width: 60px;
+            height: 60px;
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            object-fit: cover;
+            margin-top: 5px;
+        }
+
+        .btn-save-edit {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-save-edit:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart School Management System</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="register.html">Register Student</a>
+            <a href="students.html">Students</a>
+            <a href="academics.html">Academics</a>
+            <a href="fees.html">Fees</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="header-bar">
+            <h2>📋 Registered Student Directory</h2>
+            <input type="text" id="searchInput" class="search-box" placeholder="Search student or adm no..."
+                onkeyup="filterStudents()">
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 60px; text-align: center;">Photo</th>
+                        <th style="width: 80px;">Adm No</th>
+                        <th>Full Name</th>
+                        <th>Gender</th>
+                        <th>Class & Stream</th>
+                        <th>Parent / Contact</th>
+                        <th>Date Registered</th>
+                        <th style="width: 120px; text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- Dynamic Rows Rendered Here -->
+                </tbody>
+            </table>
+            <div id="emptyMessage" class="empty-msg" style="display: none;">No registered students found.</div>
+        </div>
+    </main>
+
+    <!-- EDIT STUDENT MODAL POPUP -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span>✏️ Edit Student Information</span>
+                <button class="close-modal-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+
+            <form id="editStudentForm">
+                <input type="hidden" id="editIndex">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Admission No</label>
+                        <input type="text" id="editAdmissionNo" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="editGender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="editFullName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Class & Stream *</label>
+                        <input type="text" id="editClassStream" placeholder="e.g. Form 1 - Stream A" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="editDob">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Parent / Guardian Name *</label>
+                    <input type="text" id="editParentName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Parent Phone *</label>
+                        <input type="tel" id="editParentPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Relationship</label>
+                        <select id="editParentRelation">
+                            <option value="Father">Father</option>
+                            <option value="Mother">Mother</option>
+                            <option value="Guardian">Guardian</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Change Passport Photo</label>
+                    <input type="file" id="editPassportInput" accept="image/*" onchange="previewEditPassport(this)">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 5px;">
+                        <img id="editPassportPreview" class="edit-passport-preview" src="" alt="Passport">
+                        <small style="color: #666;">Current photo displayed. Upload a new one to replace it.</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save-edit">💾 Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let editedPassportBase64 = "";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            loadStudentDirectory();
+
+            document.getElementById("editStudentForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                saveEditedStudent();
+            });
+        });
+
+        // Load Directory
+        function loadStudentDirectory() {
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+            const tableBody = document.getElementById("studentTableBody");
+            const emptyMsg = document.getElementById("emptyMessage");
+
+            tableBody.innerHTML = "";
+
+            if (students.length === 0) {
+                emptyMsg.style.display = "block";
+                return;
+            }
+
+            emptyMsg.style.display = "none";
+
+            students.forEach((student, index) => {
+                const tr = document.createElement("tr");
+
+                const photoHTML = student.passportPhoto
+                    ? `<img src="${student.passportPhoto}" class="avatar" alt="Photo">`
+                    : `<div class="avatar">No Photo</div>`;
+
+                const displayClassStream = student.classStream
+                    || `${student.className || ''} ${student.streamName || ''}`.trim()
+                    || 'N/A';
+
+                tr.innerHTML = `
+                <td style="text-align: center;">${photoHTML}</td>
+                <td><strong>${student.admissionNo || 'N/A'}</strong></td>
+                <td>${student.fullName || 'N/A'}</td>
+                <td>${student.gender || 'N/A'}</td>
+                <td><span class="badge-class">${displayClassStream}</span></td>
+                <td>
+                    <div><strong>${student.parentName || 'N/A'}</strong></div>
+                    <small style="color: #555;">📞 ${student.parentPhone || 'N/A'}</small>
+                </td>
+                <td>${student.dateRegistered || 'N/A'}</td>
+                <td style="text-align: center;">
+                    <div class="action-btns">
+                        <button class="btn-action btn-edit" onclick="openEditModal(${index})">✏️ Edit</button>
+                        <button class="btn-action btn-delete" onclick="deleteStudent(${index})">🗑️ Delete</button>
+                    </div>
+                </td>
+            `;
+
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Filter Directory
+        function filterStudents() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const rows = document.querySelectorAll("#studentTableBody tr");
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? "" : "none";
+            });
+        }
+
+        // Delete Student
+        function deleteStudent(index) {
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+            const targetStudent = students[index];
+
+            if (confirm(`Are you sure you want to delete ${targetStudent.fullName} (Adm No: ${targetStudent.admissionNo})?`)) {
+                students.splice(index, 1);
+                localStorage.setItem("students", JSON.stringify(students));
+                loadStudentDirectory();
+            }
+        }
+
+        // Open Edit Modal
+        function openEditModal(index) {
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+            const student = students[index];
+
+            document.getElementById("editIndex").value = index;
+            document.getElementById("editAdmissionNo").value = student.admissionNo || "";
+            document.getElementById("editFullName").value = student.fullName || "";
+            document.getElementById("editGender").value = student.gender || "Male";
+            document.getElementById("editClassStream").value = student.classStream || `${student.className || ''} - ${student.streamName || ''}`.trim();
+            document.getElementById("editDob").value = student.dob || "";
+            document.getElementById("editParentName").value = student.parentName || "";
+            document.getElementById("editParentPhone").value = student.parentPhone || "";
+            document.getElementById("editParentRelation").value = student.parentRelation || "Father";
+
+            editedPassportBase64 = student.passportPhoto || "";
+            const previewImg = document.getElementById("editPassportPreview");
+            if (editedPassportBase64) {
+                previewImg.src = editedPassportBase64;
+                previewImg.style.display = "block";
+            } else {
+                previewImg.style.display = "none";
+            }
+
+            document.getElementById("editModal").style.display = "flex";
+        }
+
+        // Compress New Image on Edit
+        function previewEditPassport(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const canvas = document.createElement("canvas");
+                        const ctx = canvas.getContext("2d");
+                        const maxDim = 150;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > maxDim) {
+                                height *= maxDim / width;
+                                width = maxDim;
+                            }
+                        } else {
+                            if (height > maxDim) {
+                                width *= maxDim / height;
+                                height = maxDim;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        editedPassportBase64 = canvas.toDataURL("image/jpeg", 0.7);
+                        const previewImg = document.getElementById("editPassportPreview");
+                        previewImg.src = editedPassportBase64;
+                        previewImg.style.display = "block";
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Save Edited Student
+        function saveEditedStudent() {
+            const index = document.getElementById("editIndex").value;
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+
+            students[index].fullName = document.getElementById("editFullName").value.trim();
+            students[index].gender = document.getElementById("editGender").value;
+            students[index].classStream = document.getElementById("editClassStream").value.trim();
+            students[index].dob = document.getElementById("editDob").value;
+            students[index].parentName = document.getElementById("editParentName").value.trim();
+            students[index].parentPhone = document.getElementById("editParentPhone").value.trim();
+            students[index].parentRelation = document.getElementById("editParentRelation").value;
+            students[index].passportPhoto = editedPassportBase64;
+
+            try {
+                localStorage.setItem("students", JSON.stringify(students));
+                closeEditModal();
+                loadStudentDirectory();
+                alert("Student details updated successfully!");
+            } catch (e) {
+                alert("Storage full. Please choose a smaller image.");
+            }
+        }
+
+        // Close Modal
+        function closeEditModal() {
+            document.getElementById("editModal").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

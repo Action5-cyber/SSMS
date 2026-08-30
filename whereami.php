@@ -1,0 +1,1 @@
+<?php echo "Your active folder is: " . __DIR__; ?>

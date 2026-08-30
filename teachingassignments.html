@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teaching Assignments</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Smart School Management System</h1>
+
+<nav>
+<a href="admin.html">Dashboard</a>
+<a href="teachers.html">Teachers</a>
+<a href="subjects.html">Subjects</a>
+<a href="classes.html">Classes</a>
+<a href="teachingassignments.html">Teaching Assignments</a>
+<button onclick="logout()">Logout</button>
+</nav>
+
+</header>
+
+
+<main>
+
+<h2>Teaching Assignments</h2>
+
+
+<form id="assignmentForm">
+
+
+<select id="assignmentTeacher" required>
+<option value="">Select Teacher</option>
+</select>
+
+<br><br>
+
+
+<select id="assignmentSubject" required>
+<option value="">Select Subject</option>
+</select>
+
+<br><br>
+
+
+<select id="assignmentClass" required>
+<option value="">Select Class</option>
+</select>
+
+<br><br>
+
+
+<button type="submit">
+Add Assignment
+</button>
+
+
+</form>
+
+
+<br>
+
+
+<table border="1" width="100%" id="assignmentTable">
+
+<thead>
+
+<tr>
+<th>Teacher</th>
+<th>Subject</th>
+<th>Class</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+</tbody>
+
+
+</table>
+
+
+</main>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Marks Management</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>SMART SCHOOL MANAGEMENT SYSTEM</h1>
+
+<nav>
+
+<a href="admin.html">Dashboard</a>
+
+<a href="students.html">Students</a>
+
+<a href="teachers.html">Teachers</a>
+
+<a href="classes.html">Classes</a>
+
+<a href="attendance.html">Attendance</a>
+
+<a href="exams.html">Exams</a>
+
+<a href="marks.html">Marks</a>
+
+</nav>
+
+</header>
+
+<main>
+
+<h2>Marks Management</h2>
+
+<label>Select Exam</label><br>
+
+<select id="marksExam">
+
+<option value="">Select Exam</option>
+
+</select>
+
+<br><br>
+
+<label>Form</label><br>
+
+<select id="marksForm">
+    <option value="">Select Form</option>
+    <option>FORM 1</option>
+    <option>FORM 2</option>
+    <option>FORM 3</option>
+    <option>FORM 4</option>
+</select>
+
+<br><br>
+
+<label>Stream</label><br>
+
+<select id="marksStream">
+    <option value="">Select Stream</option>
+    <option>BLUE</option>
+    <option>GREEN</option>
+    <option>RED</option>
+    <option>YELLOW</option>
+</select>
+<option value="">Select Class</option>
+
+</select>
+
+<br><br>
+
+<label>Select Subject</label><br>
+
+<select id="marksSubject">
+
+<option value="">Select Subject</option>
+
+</select>
+
+<br><br>
+
+<table border="1" width="100%" id="marksTable">
+
+<thead>
+
+
+
+<button id="loadStudents">
+
+Load Students
+
+</button>
+<br><br>
+
+<button id="saveMarks">
+    Save Marks
+</button>
+
+<hr>
+
+<table id="marksTable" border="1" width="100%">
+
+<thead>
+
+<tr>
+
+<th>Admission No</th>
+<th>Student Name</th>
+<th>Marks</th>
+<th>Grade</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</main>
+
+<script src="js/marks.js"></script>
+
+</body>
+
+</html>

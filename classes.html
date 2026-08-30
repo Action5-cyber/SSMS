@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes - Smart School Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Smart School Management System</h1>
+
+    <nav>
+        <a href="admin.html">Dashboard</a>
+        <a href="students.html">Students</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="classes.html">Classes</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main>
+
+<h2>Classes Management</h2>
+
+<form id="classForm">
+
+    <input type="text" id="className" placeholder="Class (e.g. Form 3)" required><br><br>
+
+    <input type="text" id="stream" placeholder="Stream (e.g. Blue)" required><br><br>
+
+    <input type="text" id="classTeacher" placeholder="Class Teacher" required><br><br>
+
+    <input type="text" id="roomNumber" placeholder="Room Number" required><br><br>
+
+    <button type="submit">Add Class</button>
+
+</form>
+
+<br>
+
+<input type="text" id="classSearch"
+placeholder="Search classes..."
+onkeyup="searchClasses()">
+
+<br><br>
+
+<table border="1" width="100%" id="classesTable">
+
+    <thead>
+        <tr>
+            <th>Class</th>
+            <th>Stream</th>
+            <th>Class Teacher</th>
+            <th>Room</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    </tbody>
+
+</table>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

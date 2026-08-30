@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Management - Smart School Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+
+    <h1>SMART SCHOOL MANAGEMENT SYSTEM</h1>
+
+    <nav>
+        <a href="admin.html">Dashboard</a>
+        <a href="students.html">Students</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="classes.html">Classes</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="exams.html">Exams</a>
+
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+</header>
+
+<main>
+
+<h2>Examiation Management</h2>
+
+<form id="examForm">
+
+    <label>Exam Name</label><br>
+    <input type="text" id="examName" placeholder="e.g. Midterm Exam" required>
+
+    <br><br>
+
+    <label>Form</label><br>
+
+<select id="examFormLevel" required>
+    <option value="">Select Form</option>
+    <option value="FORM 1">FORM 1</option>
+    <option value="FORM 2">FORM 2</option>
+    <option value="FORM 3">FORM 3</option>
+    <option value="FORM 4">FORM 4</option>
+</select>
+
+    <br><br>
+
+    <label>Exam Date</label><br>
+    <input type="date" id="examDate" required>
+
+    <br><br>
+
+    <button type="submit">
+        Create Exam
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Available Exams</h3>
+
+<input
+type="text"
+id="examSearch"
+placeholder="Search exams...">
+
+<br><br>
+
+<table border="1" width="100%" id="examTable">
+
+<thead>
+<tr>
+
+<th>Exam Name</th>
+<th>Form</th>
+<th>Date</th>
+<th>Paper</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+<input
+    type="file"
+    id="examPaperInput"
+    accept=".pdf,.doc,.docx"
+    style="display:none;">
+
+</main>
+
+<script src="js/exams.js"></script>
+
+</body>
+</html>

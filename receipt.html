@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Fee Receipt - SSMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .receipt-card {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid #2c3e50;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            margin: 0;
+            color: #2c3e50;
+            text-transform: uppercase;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #ebf5fb;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .student-info img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #3498db;
+        }
+
+        .info-table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            padding: 8px 0;
+            border-bottom: 1px #eee solid;
+            font-size: 15px;
+        }
+
+        .amount-box {
+            background: #e8f8f5;
+            border: 1px solid #2ecc71;
+            text-align: center;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .amount-box h3 {
+            margin: 0;
+            color: #27ae60;
+            font-size: 24px;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media print {
+            .actions {
+                display: none;
+            }
+
+            body {
+                background: #fff;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="receipt-card" id="receiptContent">
+        <div class="header">
+            <h2>SMART SECONDARY SCHOOL</h2>
+            <p style="margin: 5px 0 0 0; color: #555;">Official Digital Payment Receipt</p>
+        </div>
+
+        <div class="student-info">
+            <img id="recPhoto" src="https://via.placeholder.com/70?text=Student" alt="Student Passport">
+            <div>
+                <h3 id="recStudentName" style="margin: 0; color: #2c3e50;">Loading...</h3>
+                <p id="recStudentMeta" style="margin: 4px 0 0 0; color: #666;">Adm: - | Class: -</p>
+            </div>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <td><b>Receipt Number:</b></td>
+                <td id="recNo" style="text-align: right;">-</td>
+            </tr>
+            <tr>
+                <td><b>Date Paid:</b></td>
+                <td id="recDate" style="text-align: right;">-</td>
+            </tr>
+            <tr>
+                <td><b>Payment Method:</b></td>
+                <td id="recMethod" style="text-align: right;">-</td>
+            </tr>
+            <tr>
+                <td><b>Transaction Ref:</b></td>
+                <td id="recRef" style="text-align: right;">-</td>
+            </tr>
+            <tr>
+                <td><b>Parent Phone:</b></td>
+                <td id="recPhone" style="text-align: right;">-</td>
+            </tr>
+        </table>
+
+        <div class="amount-box">
+            <span>Amount Received</span>
+            <h3 id="recAmount">KES 0.00</h3>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <td>Expected Fee:</td>
+                <td id="recTotal" style="text-align: right;">KES 0.00</td>
+            </tr>
+            <tr>
+                <td>Total Paid to Date:</td>
+                <td id="recPaid" style="text-align: right; color: green;">KES 0.00</td>
+            </tr>
+            <tr>
+                <td><b>Remaining Balance Due:</b></td>
+                <td id="recBalance" style="text-align: right; color: red; font-weight: bold;">KES 0.00</td>
+            </tr>
+        </table>
+
+        <div class="actions">
+            <button onclick="window.print()" class="btn">🖨️ Print / Save PDF</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const receiptNo = urlParams.get('id');
+
+            const payments = JSON.parse(localStorage.getItem("feePayments")) || [];
+            const payment = payments.find(p => p.receiptNo === receiptNo);
+
+            if (!payment) {
+                document.getElementById("receiptContent").innerHTML = "<h3 style='text-align:center; color:red;'>Receipt Not Found in System Database</h3>";
+                return;
+            }
+
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+            const student = students.find(s => String(s.admissionNo) === String(payment.admissionNo));
+
+            document.getElementById("recNo").textContent = payment.receiptNo;
+            document.getElementById("recDate").textContent = payment.date;
+            document.getElementById("recStudentName").textContent = payment.studentName;
+            document.getElementById("recStudentMeta").textContent = `Adm No: ${payment.admissionNo} | Class: ${payment.className}`;
+            document.getElementById("recMethod").textContent = payment.method;
+            document.getElementById("recRef").textContent = payment.ref;
+            document.getElementById("recPhone").textContent = payment.phone || "N/A";
+            document.getElementById("recAmount").textContent = "KES " + Number(payment.amount).toLocaleString();
+
+            // Offline-safe default fallback avatar
+            const defaultAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 24 24' fill='%23666'><circle cx='12' cy='8' r='4'/><path d='M12 14c-6.1 0-8 4-8 4v2h16v-2s-1.9-4-8-4z'/></svg>";
+
+            if (student) {
+                document.getElementById("recPhoto").src = student.photo || student.passport || student.passportPhoto || student.image || defaultAvatar;
+            } else {
+                document.getElementById("recPhoto").src = defaultAvatar;
+            }
+
+            // Load balance figures
+            const structures = JSON.parse(localStorage.getItem("feeStructures")) || {};
+            const expected = Number(structures[payment.className]) || 0;
+            const totalPaid = payments.filter(p => String(p.admissionNo) === String(payment.admissionNo)).reduce((a, b) => a + Number(b.amount), 0);
+            const balance = Math.max(0, expected - totalPaid);
+
+            document.getElementById("recTotal").textContent = "KES " + expected.toLocaleString();
+            document.getElementById("recPaid").textContent = "KES " + totalPaid.toLocaleString();
+            document.getElementById("recBalance").textContent = "KES " + balance.toLocaleString();
+        });
+    </script>
+</body>
+
+</html>

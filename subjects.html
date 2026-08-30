@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects - Smart School Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Smart School Management System</h1>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="students.html">Students</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="subjects.html">Subjects</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main>
+    <h2>Subjects Management</h2>
+
+    <form id="subjectForm">
+        <input type="text" id="subjectCode" placeholder="Subject Code (e.g. MAT101)" required><br><br>
+
+        <input type="text" id="subjectName" placeholder="Subject Name" required><br><br>
+
+        <input type="text" id="subjectTeacher" placeholder="Teacher Name" required><br><br>
+
+      <div style="display:flex; gap:60px;">
+
+    <div>
+        <h3>Form</h3>
+
+        <label><input type="checkbox" class="classBox" value="FORM 1"> FORM 1</label><br>
+        <label><input type="checkbox" class="classBox" value="FORM 2"> FORM 2</label><br>
+        <label><input type="checkbox" class="classBox" value="FORM 3"> FORM 3</label><br>
+        <label><input type="checkbox" class="classBox" value="FORM 4"> FORM 4</label>
+    </div>
+
+    <div>
+        <h3>Stream</h3>
+
+        <label><input type="checkbox" class="streamBox" value="BLUE"> BLUE</label><br>
+        <label><input type="checkbox" class="streamBox" value="GREEN"> GREEN</label><br>
+        <label><input type="checkbox" class="streamBox" value="RED"> RED</label><br>
+        <label><input type="checkbox" class="streamBox" value="YELLOW"> YELLOW</label>
+    </div>
+
+</div>
+
+<br><br>
+
+<br><br>  
+
+        <button type="submit">Add Subject</button>
+    </form>
+
+    <br>
+    <input type="text" id="subjectSearch" placeholder="Search by subject code, subject name, teacher or class..." onkeyup="searchSubjects()">
+<br><br>
+
+    <table border="1" width="100%" id="subjectsTable">
+        
+    <thead>
+<tr>
+    <th>Subject Code</th>
+    <th>Subject Name</th>
+    <th>Teacher</th>
+    <th>Class</th>
+    <th>Actions</th>
+</tr>
+        </thead>
+
+        <tbody>
+        </tbody>
+    </table>
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

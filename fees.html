@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Management - Smart School Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .fee-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Stat Cards Header */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #3498db;
+        }
+
+        .stat-card.green {
+            border-left-color: #2ecc71;
+        }
+
+        .stat-card.red {
+            border-left-color: #e74c3c;
+        }
+
+        .stat-card h4 {
+            margin: 0 0 8px 0;
+            color: #7f8c8d;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .amount {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Tab Navigation */
+        .tab-menu {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: bold;
+            font-size: 15px;
+            color: #555;
+            cursor: pointer;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            border-bottom-color: #3498db;
+            color: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Forms & Inputs */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .btn-primary {
+            background: #27ae60;
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #219150;
+        }
+
+        /* Balance Info Banner */
+        .balance-info-box {
+            background: #ebf5fb;
+            border: 1px solid #aed6f1;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+
+        /* Clean Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .data-table th {
+            background: #f4f6f7;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-partial {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-unpaid {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Printable Receipt Styling */
+        #printableReceipt {
+            display: none;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #printableReceipt,
+            #printableReceipt * {
+                visibility: visible;
+            }
+
+            #printableReceipt {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart School Management System</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="academics.html">Academics</a>
+            <a href="fees.html" style="font-weight: bold; text-decoration: underline;">Fees & Finance</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="fee-container">
+        <h2>💳 Fee & Financial Management</h2>
+        <p style="color: #666; margin-bottom: 20px;">Manage class fee structures by Form level, record payments, print
+            receipts, and track defaulters.</p>
+
+        <!-- TOP FINANCIAL SUMMARY CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Expected Fees</h4>
+                <div class="amount" id="statExpected">KES 0.00</div>
+            </div>
+            <div class="stat-card green">
+                <h4>Total Collected</h4>
+                <div class="amount" id="statCollected">KES 0.00</div>
+            </div>
+            <div class="stat-card red">
+                <h4>Total Balance Due</h4>
+                <div class="amount" id="statPending">KES 0.00</div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <div class="tab-menu">
+            <button class="tab-btn active" onclick="switchFeeTab('recordTab', this)">💵 Record Payment</button>
+            <button class="tab-btn" onclick="switchFeeTab('parentPayTab', this)">📱 Parent M-Pesa Pay</button>
+            <button class="tab-btn" onclick="switchFeeTab('structureTab', this)">📋 Set Fee Structure</button>
+            <button class="tab-btn" onclick="switchFeeTab('ledgerTab', this)">📜 Student Statements</button>
+            <button class="tab-btn" onclick="switchFeeTab('defaultersTab', this)">🚨 Defaulters List</button>
+        </div>
+
+        <!-- TAB 1: RECORD PAYMENT -->
+        <div id="recordTab" class="tab-content active">
+            <h3>Record Student Payment</h3>
+            <p style="color:#666; font-size:13px; margin-bottom:15px;">Select a student to automatically load their fee
+                balance.</p>
+
+            <form id="paymentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Class/Stream:</label>
+                        <select id="payClassSelect" class="form-control" onchange="loadStudentsForPayment()" required>
+                            <option value="">-- Choose Class --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Student:</label>
+                        <select id="payStudentSelect" class="form-control" onchange="updateStudentBalanceDisplay()"
+                            required>
+                            <option value="">-- Choose Student --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Auto-Calculated Balance Banner -->
+                <div id="balanceBanner" class="balance-info-box" style="display:none;">
+                    <span>Total Expected: <b id="dispTotal">KES 0</b></span>
+                    <span>Total Paid So Far: <b id="dispPaid" style="color:green;">KES 0</b></span>
+                    <span>Current Balance Due: <b id="dispDue" style="color:red;">KES 0</b></span>
+                </div>
+
+                <div class="form-row" style="margin-top: 15px;">
+                    <div class="form-group">
+                        <label>Auto Receipt No:</label>
+                        <input type="text" id="payReceiptNo" class="form-control" readonly
+                            style="background-color: #e9ecef; font-weight: bold; color: #2c3e50;">
+                    </div>
+                    <div class="form-group">
+                        <label>Amount Paid (KES):</label>
+                        <input type="number" id="payAmount" class="form-control" placeholder="e.g. 15000" min="1"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method:</label>
+                        <select id="payMethod" class="form-control" required>
+                            <option value="M-Pesa">M-Pesa</option>
+                            <option value="Bank Deposit">Bank Deposit / Slip</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Cheque">Cheque</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Transaction Ref / Bank Slip (Optional):</label>
+                        <input type="text" id="payRef" class="form-control" placeholder="e.g. QX789231">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 15px;">💾 Save Payment & Issue
+                    Receipt</button>
+            </form>
+        </div>
+
+        <!-- TAB: PARENT M-PESA PAYMENT (SIMULATED) -->
+        <div id="parentPayTab" class="tab-content">
+            <h3>📱 Parent M-Pesa Payment Portal</h3>
+            <p style="color:#666; font-size:13px; margin-bottom:15px;">Simulate parent paying fees remotely via M-Pesa
+                STK Push.</p>
+
+            <form id="parentPayForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student Admission No:</label>
+                        <input type="text" id="parentAdmNo" class="form-control" placeholder="e.g. 101"
+                            oninput="lookupStudentForParentPay()" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parent M-Pesa Phone No:</label>
+                        <input type="text" id="parentPhone" class="form-control" placeholder="e.g. 0712345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount to Pay (KES):</label>
+                        <input type="number" id="parentAmount" class="form-control" placeholder="e.g. 15000" min="1"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Student Preview Card -->
+                <div id="studentPreviewCard"
+                    style="display:none; background:#f8f9fa; border:1px solid #ddd; padding:15px; border-radius:6px; margin-bottom:15px; align-items:center; gap:20px;">
+                    <img id="parentStudentPhoto" src="https://via.placeholder.com/80" alt="Student Photo"
+                        style="width:80px; height:80px; border-radius:50%; object-fit:cover; border:2px solid #3498db;">
+                    <div>
+                        <h4 id="parentStudentName" style="margin:0; font-size:18px;">-</h4>
+                        <p id="parentStudentMeta" style="margin:4px 0 0 0; color:#555;">-</p>
+                        <p id="parentBalanceMeta" style="margin:4px 0 0 0; font-weight:bold; color:#e74c3c;">-</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="background:#8e44ad;">📲 Send M-Pesa Prompt &
+                    Pay</button>
+            </form>
+        </div>
+
+        <!-- TAB 2: SET FEE STRUCTURE -->
+        <div id="structureTab" class="tab-content">
+            <h3>Define Fee Structure Per Form</h3>
+            <p style="color:#666; font-size:13px; margin-bottom:15px;">Set the fee structure by Form. This fee will
+                automatically apply to all streams within that form (e.g. Form 3 Red, Form 3 Blue, Form 3 Green).</p>
+
+            <form id="structureForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Form:</label>
+                        <select id="structClassSelect" class="form-control" required>
+                            <option value="">-- Choose Form --</option>
+                            <option value="Form 1">Form 1 (All Streams)</option>
+                            <option value="Form 2">Form 2 (All Streams)</option>
+                            <option value="Form 3">Form 3 (All Streams)</option>
+                            <option value="Form 4">Form 4 (All Streams)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Fee Amount (KES):</label>
+                        <input type="number" id="structAmount" class="form-control" placeholder="e.g. 35000" min="0"
+                            required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">💾 Save Fee Structure</button>
+            </form>
+
+            <h4 style="margin-top:25px;">Current Form Fee Structures</h4>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Form Level</th>
+                        <th>Applies To</th>
+                        <th>Total Term Fee (KES)</th>
+                    </tr>
+                </thead>
+                <tbody id="structureTableBody">
+                    <!-- Dynamically populated -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB 3: STUDENT STATEMENTS -->
+        <div id="ledgerTab" class="tab-content">
+            <h3>Student Fee Statement Lookup</h3>
+            <div class="form-row" style="margin-bottom:20px;">
+                <div class="form-group">
+                    <label>Select Class/Stream:</label>
+                    <select id="ledgerClassSelect" class="form-control" onchange="loadStudentsForLedger()">
+                        <option value="">-- Choose Class --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Select Student:</label>
+                    <select id="ledgerStudentSelect" class="form-control" onchange="renderStudentStatement()">
+                        <option value="">-- Choose Student --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="statementView" style="display:none;">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #ccc; padding-bottom:10px;">
+                    <div>
+                        <h3 id="stmtStudentName" style="margin:0;">-</h3>
+                        <p id="stmtStudentDetails" style="margin:4px 0 0 0; color:#666;">-</p>
+                    </div>
+                    <button onclick="window.print()" class="btn-primary" style="background:#3498db;">🖨️ Print
+                        Statement</button>
+                </div>
+
+                <table class="data-table" style="margin-top:20px;">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Reference / Method</th>
+                            <th>Amount Paid (KES)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stmtTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: DEFAULTERS LIST -->
+        <div id="defaultersTab" class="tab-content">
+            <h3>Fee Defaulters & Outstanding Balances</h3>
+            <p style="color:#666; font-size:13px; margin-bottom:15px;">List of all students with an unpaid balance.</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Adm No</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Total Fee</th>
+                        <th>Paid</th>
+                        <th>Balance Due</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="defaultersTableBody">
+                    <!-- Dynamically populated -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- SMS PREVIEW MODAL POPUP -->
+    <div id="smsModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+        <div
+            style="background:#fff; border-radius:12px; width:90%; max-width:420px; padding:20px; box-shadow:0 4px 20px rgba(0,0,0,0.3); font-family:sans-serif;">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:15px;">
+                <h4 style="margin:0; color:#2c3e50;">📱 Instant SMS Delivered</h4>
+                <span onclick="closeSmsModal()" style="cursor:pointer; font-weight:bold; font-size:18px;">&times;</span>
+            </div>
+
+            <!-- Phone Screen Simulation -->
+            <div style="background:#e5ddd5; padding:15px; border-radius:8px; border:1px solid #d1c7bd;">
+                <div
+                    style="background:#dcf8c6; padding:12px; border-radius:8px; box-shadow:0 1px 2px rgba(0,0,0,0.15); font-size:13px; color:#333; line-height:1.4;">
+                    <strong style="color:#075e54; display:block; margin-bottom:4px;">SMS from SCHOOL-INFO</strong>
+                    <span id="smsBodyText">Message loading...</span>
+                </div>
+            </div>
+
+            <button onclick="closeSmsModal()" class="btn-primary"
+                style="width:100%; margin-top:15px; background:#3498db;">Close Preview & Print</button>
+        </div>
+    </div>
+
+    <!-- PRINTABLE RECEIPT TEMPLATE -->
+    <div id="printableReceipt">
+        <div style="padding: 30px; font-family: Arial, sans-serif; border: 2px solid #000; margin: 20px;">
+            <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+                <h2 id="recSchoolName" style="margin: 0; text-transform: uppercase;">SMART SECONDARY SCHOOL</h2>
+                <p style="margin: 4px 0;">OFFICIAL PAYMENT RECEIPT</p>
+            </div>
+
+            <table style="width: 100%; margin-bottom: 20px; font-size: 15px;">
+                <tr>
+                    <td><b>Receipt No:</b> <span id="recNo">001</span></td>
+                    <td><b>Date:</b> <span id="recDate">00/00/0000</span></td>
+                </tr>
+                <tr>
+                    <td><b>Student Name:</b> <span id="recStudent">John Doe</span></td>
+                    <td><b>Adm No:</b> <span id="recAdm">101</span></td>
+                </tr>
+                <tr>
+                    <td><b>Class:</b> <span id="recClass">Form 1</span></td>
+                    <td><b>Payment Method:</b> <span id="recMethod">M-Pesa</span></td>
+                </tr>
+            </table>
+
+            <div
+                style="background: #f4f4f4; padding: 15px; border-radius: 4px; margin-bottom: 20px; text-align: center;">
+                <h3 style="margin: 0;">AMOUNT PAID: KES <span id="recAmount">0.00</span></h3>
+                <p style="margin: 5px 0 0 0;">Reference: <span id="recRef">N/A</span></p>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 14px; margin-top: 30px;">
+                <span>Expected Total Fee: KES <b id="recTotalFee">0</b></span>
+                <span>Total Paid to Date: KES <b id="recTotalPaid">0</b></span>
+                <span>Remaining Balance: KES <b id="recBalance" style="color: red;">0</b></span>
+            </div>
+
+            <div style="margin-top: 50px; display: flex; justify-content: space-between;">
+                <div>_______________________<br><b>Served By (Accountant)</b></div>
+                <div>_______________________<br><b>School Stamp & Signature</b></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMBEDDED SYSTEM JAVASCRIPT LOGIC -->
+    <script>
+        // Tab Navigation Switcher
+        function switchFeeTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+        }
+
+        // Data Access Helpers
+        function getStudents() {
+            return JSON.parse(localStorage.getItem("students")) || [];
+        }
+
+        function getPayments() {
+            return JSON.parse(localStorage.getItem("feePayments")) || [];
+        }
+
+        function getFeeStructures() {
+            return JSON.parse(localStorage.getItem("feeStructures")) || {
+                "Form 1": 30000,
+                "Form 2": 30000,
+                "Form 3": 30000,
+                "Form 4": 30000
+            };
+        }
+
+        function getStudentFeeStructure(student) {
+            const structures = getFeeStructures();
+            if (!student) return 30000;
+            const classStr = (student.classStream || student.className || "").toString();
+            for (let formKey of ["Form 1", "Form 2", "Form 3", "Form 4"]) {
+                if (classStr.toLowerCase().includes(formKey.toLowerCase())) {
+                    return Number(structures[formKey]) || 30000;
+                }
+            }
+            return 30000;
+        }
+
+        function getStudentTotalPaid(admNo) {
+            const payments = getPayments();
+            return payments
+                .filter(p => String(p.admissionNo || p.admNo).trim() === String(admNo).trim())
+                .reduce((sum, p) => sum + Number(p.amountPaid || p.amount || 0), 0);
+        }
+
+        // Populate & Deduplicate Class/Stream Dropdowns
+        function populateClassDropdowns() {
+            const students = getStudents();
+            const paySelect = document.getElementById("payClassSelect");
+            const ledgerSelect = document.getElementById("ledgerClassSelect");
+
+            if (!paySelect || !ledgerSelect) return;
+
+            paySelect.innerHTML = '<option value="">-- Choose Class --</option>';
+            ledgerSelect.innerHTML = '<option value="">-- Choose Class --</option>';
+
+            const uniqueStreams = new Set();
+            students.forEach(s => {
+                let streamName = s.classStream || "";
+                if (!streamName && s.className) {
+                    streamName = `${s.className} ${s.streamName || ''}`.trim();
+                }
+                if (streamName && streamName.trim() !== "") {
+                    uniqueStreams.add(streamName.trim());
+                }
+            });
+
+            // Fallback default streams if no students registered yet
+            if (uniqueStreams.size === 0) {
+                ["Form 1 - Stream A", "Form 2 - Stream A", "Form 3 - Stream A", "Form 4 - Stream A"].forEach(c => uniqueStreams.add(c));
+            }
+
+            Array.from(uniqueStreams).sort().forEach(stream => {
+                const opt1 = document.createElement("option");
+                opt1.value = stream;
+                opt1.textContent = stream;
+                paySelect.appendChild(opt1);
+
+                const opt2 = document.createElement("option");
+                opt2.value = stream;
+                opt2.textContent = stream;
+                ledgerSelect.appendChild(opt2);
+            });
+        }
+
+        // Tab 1: Load Students by Class
+        function loadStudentsForPayment() {
+            const selectedClass = document.getElementById("payClassSelect").value;
+            const studentSelect = document.getElementById("payStudentSelect");
+            studentSelect.innerHTML = '<option value="">-- Choose Student --</option>';
+            document.getElementById("balanceBanner").style.display = "none";
+
+            if (!selectedClass) return;
+
+            const students = getStudents();
+            const matching = students.filter(s => {
+                const streamName = s.classStream || `${s.className || ''} ${s.streamName || ''}`.trim();
+                return streamName === selectedClass;
+            });
+
+            matching.forEach(s => {
+                const opt = document.createElement("option");
+                opt.value = s.admissionNo || s.admNo;
+                opt.textContent = `[${s.admissionNo || s.admNo}] ${s.fullName || s.name}`;
+                studentSelect.appendChild(opt);
+            });
+        }
+
+        // Tab 1: Update Balance Display
+        function updateStudentBalanceDisplay() {
+            const admNo = document.getElementById("payStudentSelect").value;
+            const banner = document.getElementById("balanceBanner");
+
+            if (!admNo) {
+                banner.style.display = "none";
+                return;
+            }
+
+            const students = getStudents();
+            const student = students.find(s => String(s.admissionNo || s.admNo).trim() === String(admNo).trim());
+
+            const totalExpected = getStudentFeeStructure(student);
+            const totalPaid = getStudentTotalPaid(admNo);
+            const balanceDue = totalExpected - totalPaid;
+
+            document.getElementById("dispTotal").textContent = `KES ${totalExpected.toLocaleString()}`;
+            document.getElementById("dispPaid").textContent = `KES ${totalPaid.toLocaleString()}`;
+            document.getElementById("dispDue").textContent = `KES ${balanceDue.toLocaleString()}`;
+
+            banner.style.display = "flex";
+        }
+
+        // Tab 2: Parent M-Pesa Live Search
+        function lookupStudentForParentPay() {
+            const admNo = document.getElementById("parentAdmNo").value.trim();
+            const card = document.getElementById("studentPreviewCard");
+
+            if (!admNo) {
+                card.style.display = "none";
+                return;
+            }
+
+            const students = getStudents();
+            const student = students.find(s => String(s.admissionNo || s.admNo).trim() === admNo);
+
+            if (student) {
+                document.getElementById("parentStudentName").textContent = student.fullName || student.name || "N/A";
+                const stream = student.classStream || `${student.className || ''} ${student.streamName || ''}`.trim() || "N/A";
+                document.getElementById("parentStudentMeta").textContent = `Adm No: ${student.admissionNo || student.admNo} | Class: ${stream}`;
+
+                const photo = student.passportPhoto || student.photo || "https://via.placeholder.com/80";
+                document.getElementById("parentStudentPhoto").src = photo;
+
+                const totalExpected = getStudentFeeStructure(student);
+                const totalPaid = getStudentTotalPaid(admNo);
+                const balance = totalExpected - totalPaid;
+                document.getElementById("parentBalanceMeta").textContent = `Current Outstanding Balance: KES ${balance.toLocaleString()}`;
+
+                card.style.display = "flex";
+            } else {
+                card.style.display = "none";
+            }
+        }
+
+        // Tab 3: Render Structures Table
+        function renderFeeStructures() {
+            const structures = getFeeStructures();
+            const tbody = document.getElementById("structureTableBody");
+            if (!tbody) return;
+
+            tbody.innerHTML = "";
+            Object.keys(structures).forEach(formKey => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                <td><strong>${formKey}</strong></td>
+                <td>All streams in ${formKey}</td>
+                <td><b>KES ${Number(structures[formKey]).toLocaleString()}</b></td>
+            `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Tab 4: Student Ledger Functions
+        function loadStudentsForLedger() {
+            const selectedClass = document.getElementById("ledgerClassSelect").value;
+            const studentSelect = document.getElementById("ledgerStudentSelect");
+            studentSelect.innerHTML = '<option value="">-- Choose Student --</option>';
+            document.getElementById("statementView").style.display = "none";
+
+            if (!selectedClass) return;
+
+            const students = getStudents();
+            const matching = students.filter(s => {
+                const streamName = s.classStream || `${s.className || ''} ${s.streamName || ''}`.trim();
+                return streamName === selectedClass;
+            });
+
+            matching.forEach(s => {
+                const opt = document.createElement("option");
+                opt.value = s.admissionNo || s.admNo;
+                opt.textContent = `[${s.admissionNo || s.admNo}] ${s.fullName || s.name}`;
+                studentSelect.appendChild(opt);
+            });
+        }
+
+        function renderStudentStatement() {
+            const admNo = document.getElementById("ledgerStudentSelect").value;
+            const statementView = document.getElementById("statementView");
+
+            if (!admNo) {
+                statementView.style.display = "none";
+                return;
+            }
+
+            const students = getStudents();
+            const student = students.find(s => String(s.admissionNo || s.admNo).trim() === String(admNo).trim());
+            const payments = getPayments().filter(p => String(p.admissionNo || p.admNo).trim() === String(admNo).trim());
+
+            if (student) {
+                document.getElementById("stmtStudentName").textContent = student.fullName || student.name;
+                const stream = student.classStream || `${student.className || ''} ${student.streamName || ''}`.trim();
+                document.getElementById("stmtStudentDetails").textContent = `Adm No: ${student.admissionNo || student.admNo} | Class: ${stream}`;
+            }
+
+            const tbody = document.getElementById("stmtTableBody");
+            tbody.innerHTML = "";
+
+            if (payments.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#888;">No payment history recorded for this student yet.</td></tr>`;
+            } else {
+                payments.forEach(p => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                    <td>${p.date || new Date().toLocaleDateString()}</td>
+                    <td>${p.method || p.paymentMethod || 'N/A'} (${p.ref || p.refNo || 'N/A'})</td>
+                    <td><b>KES ${Number(p.amountPaid || p.amount || 0).toLocaleString()}</b></td>
+                `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            statementView.style.display = "block";
+        }
+
+        // Tab 5: Defaulters List Rendering
+        function renderDefaultersList() {
+            const students = getStudents();
+            const tbody = document.getElementById("defaultersTableBody");
+            if (!tbody) return;
+
+            tbody.innerHTML = "";
+
+            if (students.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#777;">No registered students found in database.</td></tr>`;
+                return;
+            }
+
+            students.forEach(student => {
+                const admNo = student.admissionNo || student.admNo;
+                const totalExpected = getStudentFeeStructure(student);
+                const totalPaid = getStudentTotalPaid(admNo);
+                const balance = totalExpected - totalPaid;
+
+                let badgeClass = "badge-paid";
+                let statusText = "Cleared";
+
+                if (balance > 0 && totalPaid > 0) {
+                    badgeClass = "badge-partial";
+                    statusText = "Partial";
+                } else if (balance > 0 && totalPaid === 0) {
+                    badgeClass = "badge-unpaid";
+                    statusText = "Unpaid";
+                }
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                <td><strong>${admNo}</strong></td>
+                <td>${student.fullName || student.name}</td>
+                <td>${student.classStream || `${student.className || ''} ${student.streamName || ''}`.trim() || 'N/A'}</td>
+                <td>KES ${totalExpected.toLocaleString()}</td>
+                <td style="color:green; font-weight:bold;">KES ${totalPaid.toLocaleString()}</td>
+                <td style="color:red; font-weight:bold;">KES ${balance.toLocaleString()}</td>
+                <td><span class="badge ${badgeClass}">${statusText}</span></td>
+            `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Calculate Financial Overview Cards
+        function calculateGlobalStats() {
+            const students = getStudents();
+            const payments = getPayments();
+
+            let totalExpected = 0;
+            students.forEach(s => {
+                totalExpected += getStudentFeeStructure(s);
+            });
+
+            const totalCollected = payments.reduce((sum, p) => sum + Number(p.amountPaid || p.amount || 0), 0);
+            const totalPending = Math.max(0, totalExpected - totalCollected);
+
+            document.getElementById("statExpected").textContent = `KES ${totalExpected.toLocaleString()}`;
+            document.getElementById("statCollected").textContent = `KES ${totalCollected.toLocaleString()}`;
+            document.getElementById("statPending").textContent = `KES ${totalPending.toLocaleString()}`;
+        }
+
+        // Receipt & Modal Generator
+        function generateReceiptAndNotify(paymentData, student) {
+            const totalExpected = getStudentFeeStructure(student);
+            const totalPaid = getStudentTotalPaid(student ? (student.admissionNo || student.admNo) : paymentData.admissionNo);
+            const balance = totalExpected - totalPaid;
+
+            document.getElementById("recNo").textContent = paymentData.receiptNo;
+            document.getElementById("recDate").textContent = paymentData.date;
+            document.getElementById("recStudent").textContent = student ? (student.fullName || student.name) : "Student";
+            document.getElementById("recAdm").textContent = student ? (student.admissionNo || student.admNo) : paymentData.admissionNo;
+            document.getElementById("recClass").textContent = student ? (student.classStream || `${student.className || ''} ${student.streamName || ''}`.trim()) : "N/A";
+            document.getElementById("recMethod").textContent = paymentData.method;
+            document.getElementById("recAmount").textContent = Number(paymentData.amountPaid).toLocaleString();
+            document.getElementById("recRef").textContent = paymentData.ref || "N/A";
+            document.getElementById("recTotalFee").textContent = totalExpected.toLocaleString();
+            document.getElementById("recTotalPaid").textContent = totalPaid.toLocaleString();
+            document.getElementById("recBalance").textContent = balance.toLocaleString();
+
+            const smsText = `CONFIRMED: KES ${Number(paymentData.amountPaid).toLocaleString()} received for ${student ? (student.fullName || student.name) : 'Student'} (Adm: ${paymentData.admissionNo}). Receipt: ${paymentData.receiptNo}. Outstanding Balance: KES ${balance.toLocaleString()}. Thank you.`;
+            document.getElementById("smsBodyText").textContent = smsText;
+            document.getElementById("smsModal").style.display = "flex";
+
+            // Trigger Africa's Talking API
+            const recipientPhone = student?.parentPhone || student?.phone || document.getElementById("parentPhone")?.value || "+254700000000";
+
+            fetch('send_sms.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    phone: recipientPhone,
+                    message: smsText
+                })
+            })
+                .then(response => response.json())
+                .then(data => console.log("Africa's Talking Response:", data))
+                .catch(error => console.error("SMS Delivery Error:", error));
+        }
+
+        function closeSmsModal() {
+            document.getElementById("smsModal").style.display = "none";
+            window.print();
+        }
+
+        function generateReceiptNumber() {
+            const payments = getPayments();
+            return "REC-" + String(payments.length + 1).padStart(4, '0');
+        }
+
+        // Dom Initialization & Event Handlers
+        document.addEventListener("DOMContentLoaded", function () {
+            const recInput = document.getElementById("payReceiptNo");
+            if (recInput) recInput.value = generateReceiptNumber();
+
+            populateClassDropdowns();
+            renderFeeStructures();
+            renderDefaultersList();
+            calculateGlobalStats();
+
+            // Payment Form Submission
+            const paymentForm = document.getElementById("paymentForm");
+            if (paymentForm) {
+                paymentForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const admNo = document.getElementById("payStudentSelect").value;
+                    const amount = Number(document.getElementById("payAmount").value);
+                    const method = document.getElementById("payMethod").value;
+                    const ref = document.getElementById("payRef").value.trim();
+                    const receiptNo = document.getElementById("payReceiptNo").value;
+
+                    if (!admNo || !amount || amount <= 0) {
+                        alert("Please select a student and enter a valid amount.");
+                        return;
+                    }
+
+                    const students = getStudents();
+                    const student = students.find(s => String(s.admissionNo || s.admNo).trim() === String(admNo).trim());
+
+                    const newPayment = {
+                        id: Date.now(),
+                        receiptNo: receiptNo,
+                        admissionNo: admNo,
+                        studentName: student ? (student.fullName || student.name) : "Unknown",
+                        amountPaid: amount,
+                        method: method,
+                        ref: ref,
+                        date: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    };
+
+                    const payments = getPayments();
+                    payments.push(newPayment);
+                    localStorage.setItem("feePayments", JSON.stringify(payments));
+
+                    alert(`✅ Payment of KES ${amount.toLocaleString()} recorded successfully!`);
+
+                    generateReceiptAndNotify(newPayment, student);
+
+                    paymentForm.reset();
+                    recInput.value = generateReceiptNumber();
+                    updateStudentBalanceDisplay();
+                    calculateGlobalStats();
+                    renderDefaultersList();
+                });
+            }
+
+            // Parent M-Pesa Form Submission
+            const parentPayForm = document.getElementById("parentPayForm");
+            if (parentPayForm) {
+                parentPayForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const admNo = document.getElementById("parentAdmNo").value.trim();
+                    const phone = document.getElementById("parentPhone").value.trim();
+                    const amount = Number(document.getElementById("parentAmount").value);
+
+                    const students = getStudents();
+                    const student = students.find(s => String(s.admissionNo || s.admNo).trim() === admNo);
+
+                    if (!student) {
+                        alert("Student Admission Number not found!");
+                        return;
+                    }
+
+                    const receiptNo = generateReceiptNumber();
+
+                    const newPayment = {
+                        id: Date.now(),
+                        receiptNo: receiptNo,
+                        admissionNo: admNo,
+                        studentName: student.fullName || student.name,
+                        amountPaid: amount,
+                        method: "M-Pesa (Parent Online)",
+                        ref: "MPESA-" + Math.floor(100000 + Math.random() * 900000),
+                        date: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    };
+
+                    const payments = getPayments();
+                    payments.push(newPayment);
+                    localStorage.setItem("feePayments", JSON.stringify(payments));
+
+                    alert(`📲 STK Push prompt sent to ${phone}. Payment of KES ${amount.toLocaleString()} confirmed!`);
+
+                    generateReceiptAndNotify(newPayment, student);
+
+                    parentPayForm.reset();
+                    document.getElementById("studentPreviewCard").style.display = "none";
+                    calculateGlobalStats();
+                    renderDefaultersList();
+                });
+            }
+
+            // Fee Structure Form Submission
+            const structureForm = document.getElementById("structureForm");
+            if (structureForm) {
+                structureForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const formLevel = document.getElementById("structClassSelect").value;
+                    const amount = Number(document.getElementById("structAmount").value);
+
+                    if (!formLevel || isNaN(amount)) {
+                        alert("Please select a Form level and enter a valid fee amount.");
+                        return;
+                    }
+
+                    const structures = getFeeStructures();
+                    structures[formLevel] = amount;
+                    localStorage.setItem("feeStructures", JSON.stringify(structures));
+
+                    alert(`✅ Fee structure for ${formLevel} updated to KES ${amount.toLocaleString()}!`);
+
+                    renderFeeStructures();
+                    calculateGlobalStats();
+                    renderDefaultersList();
+                    structureForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

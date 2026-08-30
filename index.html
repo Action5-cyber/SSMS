@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart SSMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        h2 {
+            margin: 5px 0 15px 0;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #dcdfe3;
+            border-radius: 6px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            font-size: 15px;
+            font-weight: bold;
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 18px;
+            border-radius: 6px;
+            border: 1px solid #dcdfe3;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            margin: 0;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            margin: 6px 0 0 0;
+            color: #555;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-action {
+            display: block;
+            padding: 14px;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffffff;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .btn-blue {
+            background-color: #007bff;
+        }
+
+        .btn-green {
+            background-color: #28a745;
+        }
+
+        .btn-yellow {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart School Management System</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="register.html">Register Student</a>
+            <a href="students.html">Students</a>
+            <a href="academics.html">Academics</a>
+            <a href="fees.html">Fees</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>📊 Admin Dashboard</h2>
+
+        <!-- LIVE SUMMARY COUNTERS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" style="color: #007bff;" id="totalStudentsCount">0</div>
+                <div class="stat-label">Total Registered Students</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number" style="color: #28a745;" id="todayAttendanceCount">0%</div>
+                <div class="stat-label">Today's Attendance Rate</div>
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS CARD -->
+        <div class="card">
+            <div class="card-header">⚡ Quick Actions</div>
+            <div class="quick-actions-grid">
+                <a href="register.html" class="btn-action btn-blue">➕ Register Student</a>
+                <a href="attendance.html" class="btn-action btn-green">📋 Mark Attendance</a>
+                <a href="fees.html" class="btn-action btn-yellow">💳 Record Fee Payment</a>
+                <a href="academics.html" class="btn-action btn-info">📚 Enter Marks</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            updateDashboardCounters();
+        });
+
+        function updateDashboardCounters() {
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+            const attendanceRecords = JSON.parse(localStorage.getItem("attendance_records")) || [];
+            const today = new Date().toISOString().split('T')[0];
+
+            // 1. Total Registered Students Count
+            const totalStudents = students.length;
+            document.getElementById("totalStudentsCount").textContent = totalStudents;
+
+            // 2. Today's Attendance Percentage Calculation
+            let todayPresent = 0;
+            let todayTotal = 0;
+
+            attendanceRecords.forEach(dayRecord => {
+                if (dayRecord.date === today && dayRecord.records) {
+                    dayRecord.records.forEach(r => {
+                        todayTotal++;
+                        if (r.status === "Present") todayPresent++;
+                    });
+                }
+            });
+
+            const attendanceRate = todayTotal > 0 ? Math.round((todayPresent / todayTotal) * 100) : 0;
+            document.getElementById("todayAttendanceCount").textContent = `${attendanceRate}%`;
+        }
+    </script>
+</body>
+
+</html>

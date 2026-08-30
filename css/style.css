@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #333;
+}
+
+header {
+    background: #0d47a1;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+main {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+main h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+main p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+button {
+    background: #1565c0;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+.hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(rgba(13,71,161,0.7), rgba(13,71,161,0.7)),
+                url("https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.features {
+    padding: 70px 20px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 300px;
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #0d47a1;
+}
+@media print {
+
+    nav,
+    button,
+    select,
+    .sidebar,
+    .menu {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table, th, td {
+        border: 1px solid black;
+    }
+
+    th, td {
+        padding: 8px;
+        text-align: left;
+    }
+
+    h1, h2, h3 {
+        text-align: center;
+    }
+
+}
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #printArea,
+    #printArea * {
+        visibility: visible;
+    }
+
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    button,
+    input {
+        display: none !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table,
+    th,
+    td {
+        border: 1px solid black;
+    }
+
+    th,
+    td {
+        padding: 6px;
+    }
+
+    h2,
+    h3 {
+        text-align: center;
+    }
+}
+/* ==========================================
+   PRINT-ONLY STYLES (Report Cards)
+   ========================================== */
+@media print {
+    /* 1. Hide ONLY unnecessary UI elements */
+    header, 
+    nav, 
+    form, 
+    #reportSummary, 
+    #printControlsBar, 
+    .summary-bar-header, 
+    button, 
+    select, 
+    .no-print {
+        display: none !important;
+    }
+
+    /* 2. Reset page background and force text visibility */
+    body, main {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Ensure the container and cards are fully visible */
+    #generatedReports, 
+    .student-report-card, 
+    .student-report-card * {
+        visibility: visible !important;
+        color: #000000 !important;
+    }
+
+    /* 4. Format each report card cleanly on its own page */
+    .student-report-card {
+        display: block !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        border: 2px solid #000000 !important;
+        padding: 15px !important;
+        margin-bottom: 20px !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+    }
+
+    /* Preserve colored text (like Green/Red for completed/missing) */
+    .student-report-card [style*="color: green"],
+    .student-report-card [style*="color:green"] {
+        color: #27ae60 !important;
+    }
+    
+    .student-report-card [style*="color: red"],
+    .student-report-card [style*="color:red"] {
+        color: #c0392b !important;
+    }
+}
